@@ -1,11 +1,11 @@
 class MediainfoGui < Formula
   desc "Unified display of technical and tag data for audio/video"
   homepage "https://mediaarea.net/"
-  url "https://mediaarea.net/download/binary/mediainfo-gui/26.10/MediaInfo_GUI_26.10_GNU_FromSource.tar.xz"
-  sha256 "e6255a551b3e19e004814f0eae358967b9d33c7dea1714f15a503f64e795a242"
+  url "https://mediaarea.net/download/binary/mediainfo-gui/26.12/MediaInfo_GUI_26.12_GNU_FromSource.tar.xz"
+  sha256 "b8a73081eebd01a36c4742da259f9c8ba8d0c8e89420726647b7ecd09e91dcde"
 
   depends_on "pkg-config" => :build
-  # fails to build against Leopard's older libcurl
+  depends_on "brotli"
   depends_on "curl"
   depends_on "wxwidgets"
 
@@ -20,6 +20,7 @@ class MediainfoGui < Formula
 
     cd "MediaInfoLib/Project/GNU/Library" do
       args = ["--disable-debug",
+              "--with-brotli",
               "--with-libcurl=runtime",
               "--enable-static",
               "--disable-shared"]
