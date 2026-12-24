@@ -4,6 +4,7 @@ on: [push, pull_request]
 
 jobs:
   Test:
+    if: false # macOS job disabled: not enough macOS runners at GitHub (remove this line for enabling it again)
     strategy:
       fail-fast: false
     runs-on:  macos-latest
