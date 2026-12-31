@@ -130,6 +130,13 @@ class FfmpegMa < Formula
       url "https://raw.githubusercontent.com/MediaArea/ffmpeg-ma-patch/e290acc4f55fb862a1074ebf3e9e094574a4ef40/0025-avcodec-tiff-support-6-10-and-14-bit-gray-2-4-6-10-1.patch"
       sha256 "554e4bb7e419af21d46e3b2c0fbd1b5cf567207ff3224889f57f838a57fd889d"
     end
+
+    # Fix build with Vulkan-Headers 1.4.370+ (VK_KHR_portability_subset was
+    # removed from the headers, its extension name is no longer defined)
+    patch do
+      url "https://github.com/FFmpeg/FFmpeg/commit/905000989a26801b8e04737fd5cf06801fc688e7.patch?full_index=1"
+      sha256 "580b73356c8610960fbee7b532d25bebe225ba2a045a301050d65b55b1ed8b93"
+    end
   end
 
   livecheck do
