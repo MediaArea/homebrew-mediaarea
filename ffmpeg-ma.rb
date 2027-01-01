@@ -273,6 +273,8 @@ class FfmpegMa < Formula
     end
   end
 
+  keg_only "it can conflict with standard ffmpeg"
+
   option "with-iec61883", "Enable DV device (Linux)" if OS.linux?
 
   depends_on "pkgconf" => :build
