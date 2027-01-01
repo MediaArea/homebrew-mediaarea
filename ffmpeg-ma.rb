@@ -1,6 +1,7 @@
 class FfmpegMa < Formula
   desc "FFmpeg binaries with MediaArea's patches"
   homepage "https://github.com/MediaArea/ffmpeg-ma-patch"
+  revision 1
 
   stable do
     url "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz"
@@ -273,8 +274,6 @@ class FfmpegMa < Formula
     end
   end
 
-  keg_only "it can conflict with standard ffmpeg"
-
   option "with-iec61883", "Enable DV device (Linux)" if OS.linux?
 
   depends_on "pkgconf" => :build
@@ -303,6 +302,7 @@ class FfmpegMa < Formula
       --prefix=#{prefix}
       --incdir=#{include}/ffmpeg-ma
       --datadir=#{share}/ffmpeg-ma
+      --docdir=#{doc}
       --enable-gpl
       --disable-autodetect
       --disable-debug
@@ -335,6 +335,15 @@ class FfmpegMa < Formula
     # Remove this file, CFLAGS contains -I. and its confused with the C++ <version> standard header
     rm "version" if File.file?("version")
     system "make", "install"
+
+    # Upstream installs the man pages with unsuffixed names,
+    # rename them after the -ma suffixed programs and libraries
+    man1.glob("*.1").each do |page|
+      File.rename(page, man1/page.basename.to_s.sub(/\A(ffmpeg|ffplay|ffprobe)/, "\\1-ma"))
+    end
+    man3.glob("*.3").each do |page|
+      File.rename(page, man3/page.basename.to_s.sub(/\.3\z/, "-ma.3"))
+    end
   end
 
   test do
