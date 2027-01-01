@@ -1,6 +1,7 @@
 class FfmpegMa < Formula
   desc "FFmpeg binaries with MediaArea's patches"
   homepage "https://github.com/MediaArea/ffmpeg-ma-patch"
+  revision 1
 
   stable do
     url "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz"
@@ -301,6 +302,7 @@ class FfmpegMa < Formula
       --prefix=#{prefix}
       --incdir=#{include}/ffmpeg-ma
       --datadir=#{share}/ffmpeg-ma
+      --docdir=#{share}/doc/ffmpeg-ma
       --enable-gpl
       --disable-autodetect
       --disable-debug
@@ -333,6 +335,14 @@ class FfmpegMa < Formula
     # Remove this file, CFLAGS contains -I. and its confused with the C++ <version> standard header
     rm "version" if File.file?("version")
     system "make", "install"
+
+    # Man pages are installed without the suffix and would conflict with the ones of ffmpeg
+    man.glob("man[13]/*.[13]").each do |page|
+      inreplace page do |content|
+        content.gsub!(/(\\f[BI](?:ff|libav|libsw)[a-z\\-]*)(\\fR\\\|\([13]\))/, '\1\-ma\2', audit_result: false)
+      end
+      page.rename page.sub_ext("-ma#{page.extname}")
+    end
   end
 
   test do
